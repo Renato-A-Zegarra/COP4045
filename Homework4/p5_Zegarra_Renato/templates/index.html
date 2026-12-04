@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comment Board</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <h1>Comment Board</h1>
+
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('index') }}">
+            <p>
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" value="{{ name }}" autocomplete="name" required>
+            </p>
+            <p>
+                <label for="comment">Comment</label>
+                <textarea id="comment" name="comment" rows="7" required>{{ comment if error else '' }}</textarea>
+            </p>
+            <p>
+                <label for="hashtags">Hashtags (optional)</label>
+                <input id="hashtags" name="hashtags" type="text" value="{{ hashtags if error else '' }}" placeholder="#flask #python">
+            </p>
+            <button type="submit">Post comment</button>
+        </form>
+
+        <section>
+            <h2>Saved comments</h2>
+            <form method="get" action="{{ url_for('search') }}">
+                <label for="search-query">Search comments and hashtags</label>
+                <input id="search-query" name="q" type="search" required>
+                <button type="submit">Search</button>
+            </form>
+            {% with empty_message = "No comments yet." %}
+                {% include "comments_table.html" %}
+            {% endwith %}
+        </section>
+    </main>
+
+    <footer>
+        <p>Renato Zegarra</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search Results - Comment Board</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <h1>Search results</h1>
+        <p><a href="{{ url_for('index') }}">Return to the comment board</a></p>
+        {% if query %}
+            <p>Results for “{{ query }}”</p>
+            {% with empty_message = "No matching comments found." %}
+                {% include "comments_table.html" %}
+            {% endwith %}
+        {% else %}
+            <p>Enter a search term on the comment board.</p>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>Renato Zegarra</p>
+    </footer>
+</body>
+</html>

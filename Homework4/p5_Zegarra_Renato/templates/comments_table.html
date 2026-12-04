@@ -1,0 +1,23 @@
+<table>
+    <thead>
+        <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Comment</th>
+            <th scope="col">Hashtags</th>
+            <th scope="col">Submitted (UTC)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {# Jinja escapes user-submitted text when rendering each row. #}
+        {% for entry in comments %}
+            <tr>
+                <td>{{ entry.name }}</td>
+                <td class="comment-text">{{ entry.comment }}</td>
+                <td>{{ entry.hashtags }}</td>
+                <td>{{ entry.submitted_at }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">{{ empty_message }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>

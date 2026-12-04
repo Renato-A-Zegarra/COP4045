@@ -1,0 +1,136 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2rem 1rem;
+    background: #f4f6fa;
+    color: #202b3c;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main,
+footer {
+    max-width: 56rem;
+    margin-inline: auto;
+}
+
+main {
+    padding: clamp(1rem, 4vw, 2rem);
+    background: #fff;
+    border: 1px solid #c9d2e0;
+    border-radius: 0.5rem;
+}
+
+h1,
+h2 {
+    margin: 0 0 1rem;
+    color: #182c49;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.4rem;
+}
+
+section {
+    margin-top: 2rem;
+}
+
+form {
+    max-width: 38rem;
+    margin-bottom: 1.25rem;
+}
+
+form p {
+    margin: 0 0 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #78879c;
+    border-radius: 0.3rem;
+    color: inherit;
+    font: inherit;
+}
+
+textarea {
+    min-height: 10rem;
+    resize: vertical;
+}
+
+input[type="search"] {
+    margin-bottom: 0.75rem;
+}
+
+button {
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 0.3rem;
+    background: #25568a;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #19436f;
+}
+
+a {
+    color: #25568a;
+}
+
+:focus-visible {
+    outline: 2px solid #25568a;
+    outline-offset: 3px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #c9d2e0;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #eaf0f8;
+}
+
+.comment-text {
+    white-space: pre-wrap;
+}
+
+footer {
+    color: #47566a;
+    text-align: center;
+}
+
+@media (max-width: 35rem) {
+    th,
+    td {
+        padding: 0.45rem;
+    }
+}
